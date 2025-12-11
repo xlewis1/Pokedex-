@@ -1,0 +1,144 @@
+/* Fullscreen Pokedex container */
+#pokedex {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  font-family: 'Arial', sans-serif;
+  overflow: hidden;
+  background: #d71f26;
+}
+
+/* Red lid */
+#lid {
+  width: 100%;
+  height: 60px;
+  background: #d71f26;
+  border-bottom: 4px solid #000;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20; /* ensure above buttons and screen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+  transition: transform 0.5s ease;
+}
+#lid.open {
+  transform: translateY(-100%);
+}
+
+/* Screen */
+#screen {
+  background-color: cyan;
+  width: 90%;
+  max-width: 500px;
+  height: 70%;
+  border: 3px solid #000;
+  border-radius: 10px;
+  margin: 80px auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  opacity: 0;
+  transition: opacity 0.5s;
+  overflow-y: auto;
+  position: relative;
+  z-index: 5;
+}
+
+/* Pokémon grid */
+#pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 5px;
+  justify-items: center;
+  width: 100%;
+}
+
+/* Pokémon images */
+#pokemon-grid img {
+  width: 100%;
+  max-width: 60px;
+  border: 2px solid #000;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#pokemon-grid img.poke-selected {
+  box-shadow: 0 0 10px #ffcb05;
+  transform: scale(1.1);
+}
+
+/* Pokémon detail */
+#pokemon-detail {
+  display: none;
+  margin-top: 10px;
+  background: rgba(0, 255, 255, 0.2);
+  width: 95%;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+/* Evolutions */
+#pokemon-evolutions {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+#pokemon-evolutions img {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  border: 2px solid #000;
+  border-radius: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#pokemon-evolutions img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 8px #ffcb05;
+}
+
+/* Buttons panel */
+#buttons-panel {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, 50px);
+  gap: 5px;
+  z-index: 15; /* ensure above screen but below lid */
+}
+
+/* Dpad buttons */
+#buttons-panel button {
+  width: 50px;
+  height: 50px;
+  background: #444;
+  color: #fff;
+  border: 2px solid #000;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 0.2s, background 0.2s;
+}
+#buttons-panel button:hover {
+  transform: scale(1.1);
+  background: #666;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  #pokemon-grid img, #pokemon-evolutions img { max-width: 40px; }
+  #pokemon-detail img { width: 60px; height: 60px; }
+  #buttons-panel button { width: 40px; height: 40px; font-size: 16px; }
+  #screen { width: 95%; height: 60%; margin-top: 70px; }
+}
